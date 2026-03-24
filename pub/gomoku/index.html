@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五子棋 · 地狱模式</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>五子棋：地狱级挑战</h1>
+
+    <section class="controls">
+      <label>
+        模式
+        <select id="modeSelect">
+          <option value="ai">人机对弈（地狱 AI）</option>
+          <option value="friend-local">双人同屏</option>
+          <option value="friend-invite">邀请朋友（同源多标签）</option>
+        </select>
+      </label>
+      <button id="restartBtn">重新开始</button>
+      <button id="undoBtn">悔棋</button>
+    </section>
+
+    <section id="invitePanel" class="invite hidden">
+      <p>房间号：<code id="roomCode"></code></p>
+      <div class="invite-actions">
+        <button id="createRoomBtn">创建邀请房间</button>
+        <button id="copyInviteBtn">复制邀请链接</button>
+        <button id="joinRoomBtn">按当前链接加入</button>
+      </div>
+      <p class="hint">说明：邀请模式基于 BroadcastChannel，适用于同域名下的多标签页联机演示。</p>
+    </section>
+
+    <section class="status">
+      <p id="statusText">黑棋先手</p>
+      <p id="difficultyText">当前难度：地狱（深度搜索 + 威胁优先）</p>
+    </section>
+
+    <canvas id="board" width="600" height="600" aria-label="五子棋棋盘"></canvas>
+  </main>
+
+  <script src="./main.js"></script>
+</body>
+</html>
